@@ -26,6 +26,7 @@ def configuration(argv=None):
     parser.add_argument('--device', choices=('cuda', 'cpu'), default='cuda')
     parser.add_argument('--download', action='store_true', help='Allow upstream dataset downloads; data are not bundled.')
     parser.add_argument('--pause-file', default='', help='Checkpoint and exit 75 at an epoch boundary when this file exists.')
+    parser.add_argument('--reference-manifest', default='', help='Compare dataset fields against a saved reference manifest if the fingerprint differs.')
     parser.add_argument('--dry-run', action='store_true', help='Print configuration without loading data, writing files, or training.')
     args = parser.parse_args(argv)
     args.activation = canonical_activation_name(args.activation)
@@ -42,6 +43,25 @@ def source_identity():
     digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     return (digest, hashes)
 
+def manifest_differences(reference, actual, prefix=''):
+    if isinstance(reference, dict) and isinstance(actual, dict):
+        differences = []
+        for key in sorted(reference.keys() | actual.keys()):
+            name = f'{prefix}.{key}' if prefix else key
+            if key not in reference:
+                differences.append(f'{name}: only in current manifest')
+            elif key not in actual:
+                differences.append(f'{name}: only in reference manifest')
+            else:
+                differences.extend(manifest_differences(reference[key], actual[key], name))
+        return differences
+    if reference == actual:
+        return []
+    def display(value):
+        text = json.dumps(value, ensure_ascii=True, sort_keys=True)
+        return text if len(text) <= 240 else text[:237] + '...'
+    return [f'{prefix}: reference={display(reference)} current={display(actual)}']
+
 def main(argv=None):
     args, protocol = configuration(argv)
     if args.dry_run:
@@ -56,12 +76,21 @@ def main(argv=None):
     manifest = dataset_manifest(bundle)
     expected = protocol['datasets'][args.dataset]
     if manifest['dataset_fingerprint_sha256'] != expected['dataset_fingerprint_sha256']:
-        raise RuntimeError('Dataset fingerprint differs from the recorded protocol. Check upstream revision, environment and cache files.')
+        message = 'Dataset fingerprint differs from the recorded protocol. Expected: ' + expected['dataset_fingerprint_sha256'] + '; current: ' + manifest['dataset_fingerprint_sha256'] + '.'
+        if args.reference_manifest:
+            reference = json.loads(Path(args.reference_manifest).read_text(encoding='utf-8'))
+            if reference.get('dataset_fingerprint_sha256') != expected['dataset_fingerprint_sha256']:
+                raise ValueError('The supplied reference manifest does not match the protocol fingerprint.')
+            differences = manifest_differences(reference, manifest)
+            message += '\nManifest field differences:\n' + '\n'.join(differences or ['No field differences found.'])
+        else:
+            message += ' Pass --reference-manifest with the recorded manifest to inspect field differences.'
+        raise RuntimeError(message)
     if len(bundle.train_val) != expected['train_count'] or len(bundle.test) != expected['test_count']:
         raise RuntimeError('Dataset split counts differ from the recorded protocol.')
     args.code_sha256, source_hashes = source_identity()
     config = vars(args).copy()
-    identity_config = {key: value for key, value in config.items() if key not in {'output_dir', 'data_dir', 'pause_file', 'dry_run', 'download'}}
+    identity_config = {key: value for key, value in config.items() if key not in {'output_dir', 'data_dir', 'pause_file', 'dry_run', 'download', 'reference_manifest'}}
     args.experiment_id = hashlib.sha256(json.dumps(identity_config, sort_keys=True).encode()).hexdigest()[:16]
     args.git_commit = 'release-source-hash-recorded'
     args.runtime_metadata = dict(python_version=platform.python_version(), torch_version=torch.__version__, torchvision_version=importlib.metadata.version('torchvision'), cuda_runtime_version=torch.version.cuda, gpu_model=torch.cuda.get_device_name(0) if args.device == 'cuda' else 'none')

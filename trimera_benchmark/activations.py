@@ -11,6 +11,31 @@ class Swish(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return x * torch.sigmoid(x)
 
+class PELU(nn.Module):
+
+    def __init__(self, a: float = 1.0, b: float = 1.0) -> None:
+        super().__init__()
+        self.a = nn.Parameter(torch.tensor(float(a)))
+        self.b = nn.Parameter(torch.tensor(float(b)))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        dtype = torch.float64 if x.dtype == torch.float64 else torch.float32
+        with torch.autocast(device_type=x.device.type, enabled=False):
+            work_x, a, b = x.to(dtype), self.a.to(dtype), self.b.to(dtype)
+            negative = a * torch.expm1(work_x.clamp_max(0.0) / b)
+            result = torch.where(work_x >= 0, (a / b) * work_x, negative)
+        return result.to(x.dtype)
+
+    @torch.no_grad()
+    def project_parameters_(self) -> None:
+        self.a.clamp_(min=0.1)
+        self.b.clamp_(min=0.1)
+
+def project_activation_parameters_(model: nn.Module) -> None:
+    for layer in model.modules():
+        if isinstance(layer, PELU):
+            layer.project_parameters_()
+
 def _positive_finite(name: str, value: float) -> float:
     value = float(value)
     if not math.isfinite(value) or value <= 0.0:
@@ -99,7 +124,7 @@ class TriMERA(_LearnedRotation):
 
     def extra_repr(self) -> str:
         return f'channel_dim={self.channel_dim}, tau={self.tau}, gamma_max={self.gamma_max}'
-ACTIVATIONS = ('TriMERA', 'ReLU', 'LeakyReLU', 'ELU', 'PReLU', 'GELU', 'Swish', 'Mish')
+ACTIVATIONS = ('TriMERA', 'ReLU', 'LeakyReLU', 'ELU', 'PReLU', 'PELU', 'GELU', 'Swish', 'Mish')
 
 def canonical_activation_name(name: str) -> str:
     key = name.lower().replace('-', '').replace('_', '').replace(' ', '')
@@ -110,7 +135,7 @@ def canonical_activation_name(name: str) -> str:
     return aliases[key]
 
 def make_activation(name: str, *, channels: int | None=None) -> nn.Module:
-    factories = {'TriMERA': TriMERA, 'ReLU': lambda: nn.ReLU(inplace=False), 'LeakyReLU': lambda: nn.LeakyReLU(negative_slope=0.01, inplace=False), 'ELU': lambda: nn.ELU(inplace=False), 'PReLU': lambda: nn.PReLU(num_parameters=1), 'GELU': nn.GELU, 'Swish': Swish, 'Mish': lambda: nn.Mish(inplace=False)}
+    factories = {'TriMERA': TriMERA, 'ReLU': lambda: nn.ReLU(inplace=False), 'LeakyReLU': lambda: nn.LeakyReLU(negative_slope=0.01, inplace=False), 'ELU': lambda: nn.ELU(inplace=False), 'PReLU': lambda: nn.PReLU(num_parameters=1), 'PELU': PELU, 'GELU': nn.GELU, 'Swish': Swish, 'Mish': lambda: nn.Mish(inplace=False)}
     return factories[canonical_activation_name(name)]()
 
 def adaptive_activation_parameter_rows(model: nn.Module) -> list[dict]:

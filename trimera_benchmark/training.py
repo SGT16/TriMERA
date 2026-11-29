@@ -13,7 +13,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import accuracy_score, f1_score
-from .activations import canonical_activation_name, adaptive_activation_parameter_rows
+from .activations import canonical_activation_name, adaptive_activation_parameter_rows, project_activation_parameters_
 from .data import HOLDOUT_SEED, MEDMNIST_2D_DATASETS, TransformDataset, TransformSubset, build_transforms
 from .metrics import classification_metrics
 from .models import build_model, count_parameters
@@ -354,6 +354,8 @@ def train_one(args, bundle, model_name: str, activation: str, seed: int, fold_no
             scaler.step(optimizer)
             scaler.update()
             amp_skipped_steps += int(scaler.get_scale() < scale_before)
+            if activation_name == 'PELU':
+                project_activation_parameters_(model)
             running += loss.detach().item() * y.size(0)
         try:
             validate_model_state(model)

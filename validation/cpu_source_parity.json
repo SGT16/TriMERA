@@ -1,1 +1,80 @@
-{}
+{
+  "device": "cpu",
+  "training_jobs_started": 0,
+  "checks": {
+    "unchanged_training_helper_ast_excluding_docstrings": [
+      "_predict_once",
+      "amp_context",
+      "balanced_weights",
+      "build_optimizer",
+      "checkpoint_payload",
+      "configure_runtime",
+      "cpu_tree",
+      "evaluate_basic",
+      "gradient_parameter_rows",
+      "loader",
+      "move_batch",
+      "predict",
+      "release_accelerator_memory",
+      "resolve_batch_size",
+      "resolve_class_weight_mode",
+      "resolve_image_size",
+      "restore_rng",
+      "rng_snapshot",
+      "seed_everything",
+      "seed_loader_worker"
+    ],
+    "full_epoch_update_loop_ast_parity": true,
+    "activation_parity": [
+      {
+        "dtype": "torch.float32",
+        "channels": 2,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float32",
+        "channels": 3,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float32",
+        "channels": 7,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float32",
+        "channels": 8,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float64",
+        "channels": 2,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float64",
+        "channels": 3,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float64",
+        "channels": 7,
+        "exact_forward_gradient_layout": true
+      },
+      {
+        "dtype": "torch.float64",
+        "channels": 8,
+        "exact_forward_gradient_layout": true
+      }
+    ],
+    "model_parity_cases": 12,
+    "preprocessing_parity_cases": 4,
+    "all_classification_metrics_exact": true
+  },
+  "limitations": [
+    "No end-to-end GPU retraining was performed.",
+    "Source filtering changes code identity. Original released result hashes remain distinct.",
+    "Multi-worker resumed training is not claimed bitwise identical."
+  ],
+  "passed": true
+}

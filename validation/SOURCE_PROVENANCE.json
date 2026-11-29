@@ -1,0 +1,14 @@
+{
+  "trained_engine_sha256": "6b5090d1494d2f2181e751c3144da83fb8759eff2993612a5ea51d050523928f",
+  "activation_original_source_sha256": "5bcd3327c7ebe7557b23b9d792305f1e0c4f0baf8e9c740083fb316810011634",
+  "trained_engine_files": {
+    "train_benchmark.py": "d09ac6203b8ebd535f211acdd725722df0469254000976439b7cf878f8581a8a",
+    "lgts_benchmark/activations.py": "3a1ca23eaa2930d5d526cec30e4af9ff3ba4fa365961e6f1ac80e63bc2af9602",
+    "lgts_benchmark/models.py": "648561c4515e2d9b47ff65c702c14479e19c33cb61d8b5d9cf3045a788ed3b68",
+    "lgts_benchmark/data.py": "5a6af30572c7ace34e20828c3354aecd1649e2ac38029cbe73084f471892abe3",
+    "lgts_benchmark/metrics.py": "300284941b5978e3022bdf3322278d51bc523b587a590313ca212b1cf4c19bca",
+    "lgts_benchmark/numerics.py": "db88a9fda32f218c6793e3ff05225484c0e17b41c009aca35884bd445cfe3639",
+    "lgts_benchmark/reporting.py": "9db442ff339cb8804cdb12b4b8639f286124d9b46c9c9d2a2d4acd4b2306680f"
+  },
+  "note": "File labels identify the private evaluated source for hash verification; they are not external dependencies. This release is a filtered refactor with its own identity. No unpublished activation implementation is included."
+}

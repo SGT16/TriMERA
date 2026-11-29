@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "imagenet100": {
+      "dataset_fingerprint_sha256": "1aef1aacf312a5e763363e93dfd79b1488fb3c3223c4c3ff58990e88b8cd9f3d",
+      "image_size": 160,
+      "class_weight": "none",
+      "train_count": 126689,
+      "test_count": 5000,
+      "classes": 100,
+      "test_labels_sha256": "f32b0dfba4c6b87b41c0cdcbb7416e840ecc5b9b655b7285089d6c0bb31a8d69",
+      "files": {
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/dataset_info.json": "1caa0b15299ca0a43c38e79d2bccc38aa86843a400bd95191f59a4930c6d36a1",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00000-of-00017.arrow": "2a0ffdfaaf9987adbb37c60dccef6c589fef81ad10e1856a46131d6878daaed3",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00001-of-00017.arrow": "e18b01d68c39f14fd94d6c34bb6ed67b18a9604bebca8a6d0fe0381759e8173f",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00002-of-00017.arrow": "e819f16846df9043b6e890526e0cf5eea60b53243138354c30b8b9ac1343a6cf",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00003-of-00017.arrow": "95d7e1ddda65d33cfe3ac01383dafbf345a9cc02d252b5b0777e561eea9e9df6",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00004-of-00017.arrow": "2f712e1c2c1d5341dc7749495280a12dcc7a74a227c7bd548d7ae6208c2996ad",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00005-of-00017.arrow": "4d8931ed1ee0dc790eb4f274e977be48923c05dfd9d74b4eaa0936030326464a",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00006-of-00017.arrow": "58563033252d3f1160bf8cf1b6c6c84eee8d0ecee27c7c892973630ed71ca5f7",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00007-of-00017.arrow": "b82246dc22af6ce849e67f7b3fda2c7c14e5edcf9d491cec71a069d52543596c",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00008-of-00017.arrow": "1b6848d6818dc9d1d60bc6924b50a10ddb6ef27d380ebfe8025571f87a400ce5",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00009-of-00017.arrow": "fda4e3d2e3d91ea5fc23bd0f2b70e0c4ae7e7270fc8e0d7b9fad27e69ff25451",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00010-of-00017.arrow": "00b51970eaaca1ea3bb150434562911a9805d37a55c1e48ba8de09c612ebffe8",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00011-of-00017.arrow": "73faa1f9db25d7167c4dec5d113e9b8baf79b5b87a5786cc35d31b13a0a14a75",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00012-of-00017.arrow": "5326b41136dc259d8c56d2bf95772dbe6d94a002b16a9e0362d1932bdc71390d",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00013-of-00017.arrow": "8894d4baca2e5d187d3ec26a80d206aaee93078bcd35cbd47778dbed430f0e2e",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00014-of-00017.arrow": "ebc342fe53adf7fa378bba73916dc272b0477205e2b3d11c892c9ca1ff49a113",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00015-of-00017.arrow": "b46b37e202ec0ec56ef533048815a6d14ae72710c9be149cb9ce72ec9fc75178",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-train-00016-of-00017.arrow": "f37619cd60f79384b61d9da4cad7932ecc01a0363a2917c0148c9fff79b0bd95",
+        "huggingface/clane9___imagenet-100/default/0.0.0/0519dc2f402a3a18c6e57f7913db059215eee25b/imagenet-100-validation.arrow": "dd890408454e014d1fd5f52a24fbc91245db41e6bed600ed7870884bc03d3076",
+        "huggingface_hub/datasets--clane9--imagenet-100/blobs/dedbb80e690fb2115be85e04410fca92c45f014c": "0c13317babe7e32f62eaea4d80013a8c9f5ce3fe07983a93281c48349ec91a8f",
+        "huggingface_hub/datasets--clane9--imagenet-100/snapshots/0519dc2f402a3a18c6e57f7913db059215eee25b/scripts/classes.py": "0c13317babe7e32f62eaea4d80013a8c9f5ce3fe07983a93281c48349ec91a8f"
+      }
+    },
+    "cifar100": {
+      "dataset_fingerprint_sha256": "eb587b75b3e0dca80d94a890ddf593166bedb43fbb6f20f28525b2819f0d7abb",
+      "image_size": 32,
+      "class_weight": "none",
+      "train_count": 50000,
+      "test_count": 10000,
+      "classes": 100,
+      "test_labels_sha256": "80031c23f8300724c6fbc588e4bccbe41c6392041782148727bb497b0132c4ad",
+      "files": {
+        "torchvision/cifar-100-python.tar.gz": "85cd44d02ba6437773c5bbd22e183051d648de2e7d6b014e1ef29b855ba677a7",
+        "torchvision/cifar-100-python/meta": "a5d4786345c961390f865e93b434dbd5c6904ce880667e0cb888c97d449f28b9",
+        "torchvision/cifar-100-python/train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+        "torchvision/cifar-100-python/test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+      }
+    },
+    "dermamnist": {
+      "dataset_fingerprint_sha256": "8a674fe09d79ab75ff51ed7805c4787a410f90fa56bd5660a5a8569c444fd2b4",
+      "image_size": 64,
+      "class_weight": "balanced",
+      "train_count": 8010,
+      "test_count": 2005,
+      "classes": 7,
+      "test_labels_sha256": "b42481cd36b554c0f6031a9e141a46aaeab879b7a0e38e4d5e58023ff71cbb16",
+      "files": {
+        "medmnist/dermamnist_64.npz": "1dcb34f0a67ab8679df5eb4d1070c7db8f1c3e359d3dda76cc4e07080e5e91c6"
+      }
+    },
+    "organsmnist": {
+      "dataset_fingerprint_sha256": "024a447fd9a3efebb63f5cf0399df22242eabc59e2146e58b415daafc410235e",
+      "image_size": 64,
+      "class_weight": "balanced",
+      "train_count": 16384,
+      "test_count": 8827,
+      "classes": 11,
+      "test_labels_sha256": "4089dd604e48ddb455acb68f37f3ae481a9c56bfa7a3049e20ac8dd7236f1dac",
+      "files": {
+        "medmnist/organsmnist_64.npz": "4852e5c903d667a9542c3768ba0a9459cd9d6dbb88efa66154682f0a3ee40260"
+      }
+    }
+  },
+  "models": [
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetV2S"
+  ],
+  "seeds": [
+    936137,
+    529212,
+    448132,
+    942529,
+    110107
+  ],
+  "activation": {
+    "variant": "TriMERA-GELU",
+    "channel_dim": 1,
+    "rho_init": 0.0,
+    "gamma_max": 0.5,
+    "tau": 1.0,
+    "sharing": "site"
+  },
+  "protocol": "full_train",
+  "epochs": 100,
+  "batch_size_default": 128,
+  "imagenet_batch_size": 64,
+  "optimizer": "adamw",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine",
+  "min_learning_rate": 1e-06,
+  "augmentation": "standard",
+  "normalization": "dataset",
+  "pretrained": false,
+  "num_workers": 4,
+  "prefetch_factor": 4,
+  "gradient_log": true,
+  "amp": true,
+  "tf32": true,
+  "cudnn_benchmark": true,
+  "cudnn_deterministic": true,
+  "channels_last": false,
+  "fused_optimizer": true,
+  "validation_count": 0,
+  "selection": "fixed_budget_final_epoch",
+  "evaluation": "official_test"
+}

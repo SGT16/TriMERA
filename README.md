@@ -11,7 +11,19 @@ This repository contains the TriMERA activation, the training and evaluation imp
 
 The benchmark covers CIFAR-100, DermaMNIST-64, OrganSMNIST-64, and ImageNet-100 with ResNet18, MobileNetV2, and EfficientNetV2S. The seeds are 936137, 529212, 448132, 942529, and 110107. The primary measurements are macro-F1 and accuracy on the test split after 100 epochs. ImageNet-100 uses its upstream validation split as the test split. Training uses the complete training partition, random initialization, AdamW, and a cosine schedule; settings for each dataset and model appear in `results/training_protocol.csv` and `configs/protocol.json`.
 
-The standard reference dataset contains 60 TriMERA runs and 60 runs each for GELU, ReLU, LeakyReLU, ELU, PReLU, Swish, and Mish. The paired file records the common seeds and effective evaluation precision. Evaluation uses AMP with a full FP32 retry when nonfinite values are encountered; some paired runs therefore have different effective precision. The source cohort and precision are recorded for each result.
+The standard reference dataset contains 60 TriMERA runs and 60 runs each for GELU, ReLU, LeakyReLU, ELU, PReLU, PELU, Swish, and Mish. The paired file records the common seeds and effective evaluation precision. Evaluation uses AMP with a full FP32 retry when nonfinite values are encountered; some paired runs therefore have different effective precision. The source cohort and precision are recorded for each result.
+
+## Activation
+
+For each adjacent triplet of channels, exact GELU produces `y`; let `m = mean(y)`, `v = y - m`, `s = sum(v²)`, and `q = gamma * s / (1 + s)`. With `Jv = (v3 - v2, v1 - v3, v2 - v1) / sqrt(3)`, the output is
+
+```text
+y - (2*q² / (1 + q²))*v + (2*q / (1 + q²))*Jv
+```
+
+Each activation site learns one scalar `rho`, with `gamma = 0.5 * tanh(rho)` and `rho = 0` initially. The scale is fixed at `tau = 1`. Channels left over after forming triplets retain GELU. In exact arithmetic the rotation preserves the mean and energy of each **post-GELU triplet**; this is not a preservation claim about the raw input or the network's gradients.
+
+`configs/protocol.json` records dataset identities, supported choices, and expected counts. Training parameters such as the epoch count, optimizer, and scheduler are fixed in `trimera_benchmark/train.py`; editing the JSON alone does not change those settings.
 
 ## Setup
 
@@ -22,7 +34,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-Datasets and trained weights are not included. Dataset providers' access and license conditions apply. The code verifies recorded dataset identities before training.
+Datasets and trained weights are not included. Dataset providers' access and license conditions apply. The code verifies recorded dataset identities before training. If a fingerprint differs, supply the corresponding recorded full manifest using `--reference-manifest path/to/dataset_manifest.json` to list differing fields; a mismatch remains a stopping condition. Fingerprints include metadata as well as label and split information.
 
 ## Run an experiment
 

@@ -1,4 +1,4 @@
-# TriMERA: activation and image classification experiments
+# TriMERA: Triplet Mean–Energy Preserving Rotational Activation
 
 This repository contains the TriMERA activation, the training and evaluation implementation, and seed-level results for the reported image classification experiments.
 

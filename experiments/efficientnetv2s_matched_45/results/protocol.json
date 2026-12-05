@@ -1,0 +1,56 @@
+{
+  "activations": [
+    "ReMU",
+    "TriMERA",
+    "GELU"
+  ],
+  "datasets": [
+    "cifar100",
+    "dermamnist",
+    "organsmnist"
+  ],
+  "description": "100 epoch final test; SE hidden SiLU retained for all arms",
+  "evaluation": {
+    "primary_metric": "macro_F1",
+    "test": "once after final epoch",
+    "validation": "none"
+  },
+  "models": [
+    "EfficientNetV2S"
+  ],
+  "provenance": "Matched EfficientNetV2S panel with SE hidden SiLU, 100 final epochs, and common settings.",
+  "remu": {
+    "k_initialization": "constant_0.1_per_site",
+    "single_axis": "z",
+    "training": true
+  },
+  "resume_limit": "Persistent DataLoader worker RNG and prefetch state were not serialized; resumed runs are not claimed bitwise identical.",
+  "schema_version": 1,
+  "se": {
+    "blocks": 30,
+    "gate": "Sigmoid",
+    "hidden_activation": "SiLU",
+    "non_se_sites": 72
+  },
+  "seeds": [
+    936137,
+    529212,
+    448132,
+    942529,
+    110107
+  ],
+  "training": {
+    "amp": false,
+    "check_finite_every_batch": true,
+    "epochs": 100,
+    "gradient_clip_global_l2": 1.0,
+    "gradient_norm_accumulation_dtype": "float64",
+    "learning_rate": 0.001,
+    "optimizer": "adamw",
+    "pretrained": false,
+    "scheduler": "cosine",
+    "selection": "final_epoch",
+    "tf32": true,
+    "weight_decay": 0.0001
+  }
+}

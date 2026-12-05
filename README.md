@@ -2,6 +2,12 @@
 
 This repository contains the TriMERA activation, the training and evaluation implementation, and seed-level results for the reported image classification experiments.
 
+## Matched EfficientNetV2S panel
+
+The [matched 45-run panel](experiments/efficientnetv2s_matched_45/results/README.md) reports TriMERA, ReMU, and GELU on CIFAR-100, DermaMNIST-64, and OrganSMNIST-64 with five matched seeds and 100 epochs. It uses an updated protocol, including FP32 training with TF32 and retention of SiLU inside squeeze-excitation blocks, and is separate from the earlier reference experiments described below. The CIFAR-100-C pilot is not included.
+
+The [filtered reproduction implementation](experiments/efficientnetv2s_matched_45/reproduction/README.md) is derived from the original result-generating engine. It has been checked against selected original-engine operations but has not been used to regenerate the recorded 100-epoch runs. Model weights and checkpoints are not included.
+
 ## Contents
 
 - `trimera_benchmark/`: activation, model, data, training, and evaluation code.

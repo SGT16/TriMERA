@@ -1,0 +1,90 @@
+[
+  {
+    "dataset": "imagenet100",
+    "train_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x00000215938EC050>\n    RandomResizedCrop(size=(160, 160), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bilinear, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "test_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x00000215938EC050>\n    Resize(size=183, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(160, 160))\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "normalization": [
+      [
+        0.485,
+        0.456,
+        0.406
+      ],
+      [
+        0.229,
+        0.224,
+        0.225
+      ]
+    ],
+    "class_weight": "none",
+    "training_count": 126689,
+    "validation_count": 0,
+    "test_count": 5000,
+    "fingerprint": "1aef1aacf312a5e763363e93dfd79b1488fb3c3223c4c3ff58990e88b8cd9f3d",
+    "exact_transform_parity": true
+  },
+  {
+    "dataset": "cifar100",
+    "train_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x0000021594BE1950>\n    RandomCrop(size=(32, 32), padding=4)\n    RandomHorizontalFlip(p=0.5)\n    ToTensor()\n    Normalize(mean=[0.5071, 0.4867, 0.4408], std=[0.2675, 0.2565, 0.2761])\n)",
+    "test_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x0000021594BE1950>\n    ToTensor()\n    Normalize(mean=[0.5071, 0.4867, 0.4408], std=[0.2675, 0.2565, 0.2761])\n)",
+    "normalization": [
+      [
+        0.5071,
+        0.4867,
+        0.4408
+      ],
+      [
+        0.2675,
+        0.2565,
+        0.2761
+      ]
+    ],
+    "class_weight": "none",
+    "training_count": 50000,
+    "validation_count": 0,
+    "test_count": 10000,
+    "fingerprint": "eb587b75b3e0dca80d94a890ddf593166bedb43fbb6f20f28525b2819f0d7abb",
+    "exact_transform_parity": true
+  },
+  {
+    "dataset": "dermamnist",
+    "train_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x0000021594BE1450>\n    Resize(size=(64, 64), interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    RandomVerticalFlip(p=0.5)\n    RandomRotation(degrees=[-15.0, 15.0], interpolation=nearest, expand=False, fill=0)\n    ToTensor()\n    Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])\n)",
+    "test_transform": "Compose(\n    <trimera_benchmark.data.ConvertToRGB object at 0x0000021594BE1450>\n    Resize(size=(64, 64), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])\n)",
+    "normalization": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "class_weight": "balanced",
+    "training_count": 8010,
+    "validation_count": 0,
+    "test_count": 2005,
+    "fingerprint": "8a674fe09d79ab75ff51ed7805c4787a410f90fa56bd5660a5a8569c444fd2b4",
+    "exact_transform_parity": true
+  },
+  {
+    "dataset": "organsmnist",
+    "train_transform": "Compose(\n    Grayscale(num_output_channels=1)\n    Resize(size=(64, 64), interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    RandomVerticalFlip(p=0.5)\n    RandomRotation(degrees=[-15.0, 15.0], interpolation=nearest, expand=False, fill=0)\n    ToTensor()\n    Normalize(mean=[0.5], std=[0.5])\n)",
+    "test_transform": "Compose(\n    Grayscale(num_output_channels=1)\n    Resize(size=(64, 64), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.5], std=[0.5])\n)",
+    "normalization": [
+      [
+        0.5
+      ],
+      [
+        0.5
+      ]
+    ],
+    "class_weight": "balanced",
+    "training_count": 16384,
+    "validation_count": 0,
+    "test_count": 8827,
+    "fingerprint": "024a447fd9a3efebb63f5cf0399df22242eabc59e2146e58b415daafc410235e",
+    "exact_transform_parity": true
+  }
+]

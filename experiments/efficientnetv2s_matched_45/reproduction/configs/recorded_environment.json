@@ -1,0 +1,53 @@
+{
+  "training_record_metadata": {
+    "python_version": [
+      "3.14.6"
+    ],
+    "torch_version": [
+      "2.12.1+cu132"
+    ],
+    "torchvision_version": [
+      "0.27.1+cu132"
+    ],
+    "cuda_version": [
+      "13.2"
+    ],
+    "cudnn_version": [
+      "92000"
+    ],
+    "gpu_model": [
+      "NVIDIA RTX A5500"
+    ],
+    "training_amp": [
+      "True"
+    ],
+    "tf32": [
+      "True"
+    ],
+    "cudnn_benchmark": [
+      "True"
+    ],
+    "channels_last": [
+      "False"
+    ],
+    "fused_optimizer": [
+      "True"
+    ]
+  },
+  "local_cpu_validation_environment": {
+    "python": "3.14.6",
+    "packages": {
+      "torch": "2.12.1+cu132",
+      "torchvision": "0.27.1+cu132",
+      "numpy": "2.4.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.0",
+      "pillow": "12.2.0",
+      "medmnist": "3.0.2",
+      "datasets": "4.8.5",
+      "huggingface-hub": "1.24.0",
+      "matplotlib": "3.11.1"
+    }
+  },
+  "note": "Training versions come from accepted completed run records. Additional package versions are from the local validation environment; the complete original 68-package lock is not redistributed."
+}

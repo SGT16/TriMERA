@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "cifar100": {
+      "dataset_fingerprint_sha256": "eb587b75b3e0dca80d94a890ddf593166bedb43fbb6f20f28525b2819f0d7abb",
+      "image_size": 32,
+      "class_weight": "none",
+      "train_count": 50000,
+      "test_count": 10000,
+      "classes": 100,
+      "test_labels_sha256": "80031c23f8300724c6fbc588e4bccbe41c6392041782148727bb497b0132c4ad",
+      "files": {
+        "torchvision/cifar-100-python.tar.gz": "85cd44d02ba6437773c5bbd22e183051d648de2e7d6b014e1ef29b855ba677a7",
+        "torchvision/cifar-100-python/meta": "a5d4786345c961390f865e93b434dbd5c6904ce880667e0cb888c97d449f28b9",
+        "torchvision/cifar-100-python/train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+        "torchvision/cifar-100-python/test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+      }
+    },
+    "dermamnist": {
+      "dataset_fingerprint_sha256": "8a674fe09d79ab75ff51ed7805c4787a410f90fa56bd5660a5a8569c444fd2b4",
+      "image_size": 64,
+      "class_weight": "balanced",
+      "train_count": 8010,
+      "test_count": 2005,
+      "classes": 7,
+      "test_labels_sha256": "b42481cd36b554c0f6031a9e141a46aaeab879b7a0e38e4d5e58023ff71cbb16",
+      "files": {
+        "medmnist/dermamnist_64.npz": "1dcb34f0a67ab8679df5eb4d1070c7db8f1c3e359d3dda76cc4e07080e5e91c6"
+      }
+    },
+    "organsmnist": {
+      "dataset_fingerprint_sha256": "024a447fd9a3efebb63f5cf0399df22242eabc59e2146e58b415daafc410235e",
+      "image_size": 64,
+      "class_weight": "balanced",
+      "train_count": 16384,
+      "test_count": 8827,
+      "classes": 11,
+      "test_labels_sha256": "4089dd604e48ddb455acb68f37f3ae481a9c56bfa7a3049e20ac8dd7236f1dac",
+      "files": {
+        "medmnist/organsmnist_64.npz": "4852e5c903d667a9542c3768ba0a9459cd9d6dbb88efa66154682f0a3ee40260"
+      }
+    }
+  },
+  "models": [
+    "EfficientNetV2S"
+  ],
+  "seeds": [
+    936137,
+    529212,
+    448132,
+    942529,
+    110107
+  ],
+  "activation": {
+    "variant": "TriMERA-GELU",
+    "channel_dim": 1,
+    "rho_init": 0.0,
+    "gamma_max": 0.5,
+    "tau": 1.0,
+    "sharing": "site"
+  },
+  "protocol": "full_train",
+  "epochs": 100,
+  "batch_size_default": 128,
+  "imagenet_batch_size": 64,
+  "optimizer": "adamw",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine",
+  "min_learning_rate": 1e-06,
+  "augmentation": "standard",
+  "normalization": "dataset",
+  "pretrained": false,
+  "num_workers": 4,
+  "prefetch_factor": 4,
+  "gradient_log": true,
+  "amp": false,
+  "tf32": true,
+  "cudnn_benchmark": true,
+  "cudnn_deterministic": true,
+  "channels_last": false,
+  "fused_optimizer": true,
+  "validation_count": 0,
+  "selection": "fixed_budget_final_epoch",
+  "evaluation": "official_test",
+  "training_amp": false,
+  "gradient_clip_global_l2": 1.0,
+  "gradient_norm_accumulation_dtype": "float64",
+  "activation_scope": "exclude_squeeze_excitation",
+  "remu": {
+    "axis": "z",
+    "k_init": 0.1,
+    "k_learnable": true,
+    "remainder": "identity"
+  }
+}
